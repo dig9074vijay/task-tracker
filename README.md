@@ -1,33 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Tracker Application
+
+A full-stack task management application built with Next.js (frontend) and Spring Boot (backend).
+
+## Features
+
+- ✅ Create new tasks with title and description
+- ✅ View all tasks in a clean, organized list
+- ✅ Edit existing tasks inline
+- ✅ Delete tasks with confirmation
+- ✅ Responsive design with dark mode support
+- ✅ Real-time API integration
+
+## Architecture
+
+- **Frontend**: Next.js 16 with TypeScript and Tailwind CSS
+- **Backend**: Spring Boot with REST API (runs on localhost:8080)
+- **API**: RESTful endpoints following the provided specification
+
+## API Endpoints
+
+The application consumes the following Spring Boot API endpoints:
+
+- `GET /api/v1/tasks` - Get all tasks
+- `POST /api/v1/tasks` - Create a new task
+- `PUT /api/v1/tasks/{id}` - Update a task (with query parameters)
+- `DELETE /api/v1/tasks/{id}` - Delete a task
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- Spring Boot backend running on localhost:8080
+
+### Running the Frontend
+
+1. Install dependencies:
+
+```bash
+npm install
+
+```
+
+2. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Backend Requirements
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Make sure your Spring Boot backend is running on localhost:8080 with the following endpoints implemented:
 
-## Learn More
+- Task model with `id`, `taskTitle`, and `taskDescription` fields
+- CORS configured to allow requests from localhost:3000
+- All CRUD operations as per the API specification
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+task-tracker/
+├── app/                    # Next.js app directory
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx          # Home page
+├── components/            # React components
+│   ├── TaskForm.tsx      # Form for creating/editing tasks
+│   ├── TaskItem.tsx      # Individual task display
+│   └── TaskList.tsx      # Main task list container
+├── services/             # API service layer
+│   └── taskService.ts    # Task API calls
+├── types/                # TypeScript type definitions
+│   └── task.ts          # Task-related types
+└── next.config.ts        # Next.js configuration
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Usage
+
+1. **Create Tasks**: Use the form at the top to add new tasks
+2. **View Tasks**: All tasks are displayed in a card layout below the form
+3. **Edit Tasks**: Click the edit button on any task to modify it inline
+4. **Delete Tasks**: Click the delete button and confirm to remove tasks
+5. **Refresh**: Use the refresh button to reload tasks from the server
+
+## Development
+
+The frontend automatically proxies API calls to the backend through Next.js rewrites configuration in `next.config.ts`. This handles CORS issues during development.
+
+## Error Handling
+
+The application includes comprehensive error handling:
+
+- Network errors are displayed with retry options
+- Form validation prevents empty submissions
+- Loading states provide user feedback
+- Confirmation dialogs prevent accidental deletions
 
 ## Deploy on Vercel
 
