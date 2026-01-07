@@ -67,9 +67,16 @@ task-tracker/
 │   ├── layout.tsx         # Root layout
 │   └── page.tsx          # Home page
 ├── components/            # React components
-│   ├── TaskForm.tsx      # Form for creating/editing tasks
-│   ├── TaskItem.tsx      # Individual task display
-│   └── TaskList.tsx      # Main task list container
+│   ├── EmptyState.tsx       # Empty state display
+│   ├── EmptyTaskList.tsx    # Empty task list component
+│   ├── ErrorDisplay.tsx     # Error message display
+│   ├── MobileBackButton.tsx # Mobile navigation button
+│   ├── TaskDetail.tsx       # Right panel for task creation/editing
+│   ├── TaskForm.tsx         # Form for creating/editing tasks
+│   ├── TaskListHeader.tsx   # Header with actions for task list
+│   ├── TaskListItem.tsx     # Individual task item in sidebar
+│   ├── TaskManager.tsx      # Main container component
+│   └── TaskSidebar.tsx      # Left panel with task list
 ├── services/             # API service layer
 │   └── taskService.ts    # Task API calls
 ├── types/                # TypeScript type definitions

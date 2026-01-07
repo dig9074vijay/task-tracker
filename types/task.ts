@@ -3,6 +3,7 @@ export interface Task {
   taskTitle: string;
   taskDescription: string;
   targetDate?: string;
+  daysLeft?: number;
 }
 
 export interface CreateTaskRequest {

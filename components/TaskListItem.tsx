@@ -39,12 +39,30 @@ export default function TaskListItem({
         </p>
       )}
       <div className='flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-500'>
-        <span>ID: {task.id}</span>
-        {task.targetDate && (
-          <span className='text-blue-600 dark:text-blue-400'>
-            📅 {formatDate(task.targetDate)}
-          </span>
-        )}
+        <div>
+          {task.daysLeft !== undefined && (
+            <span
+              className={`px-2 py-1 text-xs rounded ${
+                task.daysLeft < 0
+                  ? "bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400"
+                  : task.daysLeft <= 3
+                  ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400"
+                  : "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
+              }`}
+            >
+              {task.daysLeft < 0
+                ? `${Math.abs(task.daysLeft)}d overdue`
+                : `${task.daysLeft}d left`}
+            </span>
+          )}
+        </div>
+        <div>
+          {task.targetDate && (
+            <span className='text-blue-600 dark:text-blue-400'>
+              📅 {formatDate(task.targetDate)}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );
